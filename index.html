@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+    <title>Language Translater</title>
+  </head>
+  <body class="animations-on">
+    <header class="app-header">
+      <div class="header-controls">
+        <div class="ui-language-switcher" data-tooltip-key="tooltip-language">
+          <ion-icon name="language-outline"></ion-icon>
+          <select id="ui-language-select">
+            <option value="en">English</option>
+            <option value="kmr">Kurdî</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="card input-wrapper">
+        <div class="from">
+          <span class="heading" data-translate-key="from-heading">From :</span>
+          <div class="dropdown-container" id="input-language">
+            <div class="dropdown-toggle">
+              <ion-icon name="globe-outline"></ion-icon>
+              <span class="selected" data-value="auto">Auto Detect</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </div>
+            <ul class="dropdown-menu">
+              <div class="search-bar">
+                <input type="text" placeholder="Search Language" data-translate-key="search-language-placeholder" />
+                <div class="search-char-counter">
+                  <span class="current-chars">0</span> / 30
+                </div>
+              </div>
+              <li class="option active"></li>
+              <li class="option"></li>
+              <li class="not-found-message" data-translate-key="no-results-found">No results found.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="text-area">
+          <textarea
+            id="input-text"
+            cols="30"
+            rows="10"
+            placeholder="Enter text here"
+            data-translate-key="input-placeholder"
+          ></textarea>
+          <div class="textarea-bottom">
+            <div class="icons">
+              <ion-icon name="volume-medium-outline" id="input-tts-btn"></ion-icon>
+              <ion-icon name="copy-outline" id="input-copy-btn"></ion-icon>
+              <ion-icon name="close-outline" id="clear-btn"></ion-icon>
+            </div>
+            <div class="chars"><span id="input-chars">0</span> / 5000</div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <p data-translate-key="or-upload-doc">Or upload your document!</p>
+          <label for="upload-document">
+            <span id="upload-title" data-translate-key="upload-title">Choose File</span>
+            <ion-icon name="cloud-upload-outline"></ion-icon>
+            <input type="file" id="upload-document" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="center">
+        <button id="swap-btn" class="swap-btn">
+          <ion-icon name="swap-horizontal-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="card output-wrapper">
+        <div class="to">
+          <span class="heading" data-translate-key="to-heading">To :</span>
+          <div class="dropdown-container" id="output-language">
+            <div class="dropdown-toggle">
+              <ion-icon name="globe-outline"></ion-icon>
+              <span class="selected" data-value="en">English</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </div>
+            <ul class="dropdown-menu">
+              <div class="search-bar">
+                <input type="text" placeholder="Search Language" data-translate-key="search-language-placeholder" />
+                <div class="search-char-counter">
+                  <span class="current-chars">0</span> / 30
+                </div>
+              </div>
+              <li class="option active"></li>
+              <li class="option"></li>
+              <li class="not-found-message" data-translate-key="no-results-found">No results found.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="text-area">
+          <textarea
+            id="output-text"
+            cols="30"
+            rows="10"
+            placeholder="Translation will appear here"
+            data-translate-key="output-placeholder"
+            disabled
+          ></textarea>
+          <div class="textarea-bottom">
+            <div class="chars"><span id="output-chars">0</span></div>
+          </div>
+          <div class="loading-spinner"><ion-icon name="sync-outline"></ion-icon></div>
+        </div>
+        <div class="card-bottom">
+          <div class="icons">
+            <ion-icon name="star-outline" id="favorite-btn"></ion-icon>
+            <ion-icon name="copy-outline" id="copy-btn"></ion-icon>
+            <ion-icon name="volume-medium-outline" id="tts-btn"></ion-icon>
+            <ion-icon name="volume-mute-outline" id="mute-btn"></ion-icon>
+            <ion-icon name="share-social-outline" id="share-btn"></ion-icon>
+          </div>
+          <p data-translate-key="download-as-doc">Download as a document!</p>
+          <button id="download-btn">
+            <span data-translate-key="download-btn-text">Download</span>
+            <ion-icon name="cloud-download-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="favorites-container">
+      <div class="favorites-header">
+        <h2 data-translate-key="favorites-heading"></h2>
+        <input type="text" id="favorites-search" placeholder="Search in favorites..." data-translate-key="favorites-search-placeholder">
+        <select id="favorites-sort">
+          <option value="newest" data-translate-key="sort-newest">Newest first</option>
+          <option value="alpha" data-translate-key="sort-alpha">Alphabetical (A-Z)</option>
+        </select>
+      </div>
+      <ul id="favorites-list"></ul>
+      <p id="no-favorites-message" data-translate-key="no-favorites-yet">You don't have any favorite translations yet.</p>
+    </div>
+
+    <div id="toast-notification">
+      <span id="toast-message"></span>
+      <ion-icon name="close-outline" id="toast-close-btn"></ion-icon>
+    </div>
+
+    <div id="confirmation-modal" class="modal-overlay">
+      <div class="modal-content">
+        <p data-translate-key="clear-confirmation">Are you sure you want to clear the text?</p>
+        <div class="modal-buttons">
+          <button id="cancel-clear-btn" class="modal-btn" data-translate-key="cancel-btn">Cancel</button>
+          <button id="confirm-clear-btn" class="modal-btn modal-btn-primary" data-translate-key="confirm-btn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="whats-new-modal" class="modal-overlay" data-version="1.0">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 data-translate-key="whats-new-heading">What's New?</h2>
+          <ion-icon name="close-outline" id="close-whats-new-btn"></ion-icon>
+        </div>
+        <ul class="changelog">
+          <li data-translate-key="whats-new-changelog-1" data-translate-type="innerHTML"><strong>Modern UI Refresh:</strong> A sleek new design with refined colors and animations.</li>
+          <li data-translate-key="whats-new-changelog-2" data-translate-type="innerHTML"><strong>Theme Options:</strong> Customize your experience with multiple color themes!</li>
+          <li data-translate-key="whats-new-changelog-3" data-translate-type="innerHTML"><strong>Share Translations:</strong> Easily share translated text via your device's native share dialog.</li>
+          <li data-translate-key="whats-new-changelog-4" data-translate-type="innerHTML"><strong>Custom Confirmation:</strong> A new, stylish confirmation modal for clearing text.</li>
+        </ul>
+      </div>
+    </div>
+
+    <button id="whats-new-btn" class="floating-btn">
+      <ion-icon name="sparkles-outline"></ion-icon>
+    </button>
+
+    <script src="languages.js"></script>
+    <script src="ui-translations.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js";</script>
+    <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.1.15/dist/docx-preview.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
